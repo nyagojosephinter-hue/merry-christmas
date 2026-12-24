@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071810">
+  <meta name="description" content="A joyful Christmas greeting with glowing festive lights, endless snowfall, and a cheeky holiday surprise in the background.">
+  <meta property="og:title" content="Merry Christmas!">
+  <meta property="og:description" content="Wishing you a season full of joy, laughter, love, and a little Christmas magic.">
+  <title>Merry Christmas! | A Little Christmas Magic</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --cream: #fff8e9;
+      --gold: #f1cf82;
+      --gold-light: #ffe8ae;
+      --pine: #071810;
+      --muted: #d7e2d9;
+      --red: #d84e4b;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 82% 34%, rgba(56, 111, 76, .28), transparent 36%),
+        radial-gradient(ellipse at 18% 83%, rgba(157, 48, 47, .16), transparent 34%),
+        linear-gradient(120deg, #06150e 0%, #0b2417 52%, #071810 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    /* Santa is a full-height wallpaper layer, not a separate card or feature panel. */
+    .wallpaper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 75% 42%, rgba(190, 211, 183, .12), transparent 35%),
+        linear-gradient(115deg, #06150e 0%, #0b2417 58%, #071810 100%);
+    }
+    .wallpaper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4, 18, 12, .98) 0%, rgba(4, 18, 12, .91) 27%, rgba(4, 18, 12, .66) 48%, rgba(4, 18, 12, .18) 76%, rgba(4, 18, 12, .22) 100%),
+        linear-gradient(0deg, rgba(3, 13, 9, .52), transparent 45%, rgba(3, 13, 9, .18));
+    }
+    .wallpaper-art {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      display: block;
+      width: auto;
+      height: 100%;
+      max-width: none;
+      opacity: .94;
+      filter: saturate(1.13) contrast(1.04) drop-shadow(0 0 40px rgba(0,0,0,.26));
+    }
+
+    .top-lights {
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      pointer-events: none;
+      border-top: 2px solid rgba(4, 8, 7, .8);
+      background: linear-gradient(180deg, rgba(0,0,0,.2), transparent);
+    }
+    .top-lights::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -2%;
+      width: 104%;
+      height: 30px;
+      border-top: 2px solid #050a08;
+      border-radius: 0 0 50% 50%;
+      transform: rotate(.7deg);
+    }
+    .bulbs {
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      padding: 5px 2.5% 0;
+    }
+    .bulbs i {
+      display: block;
+      width: 9px;
+      height: 14px;
+      margin-top: 4px;
+      border-radius: 50% 50% 45% 45%;
+      background: var(--bulb);
+      box-shadow: 0 0 9px 3px color-mix(in srgb, var(--bulb), transparent 43%), 0 0 22px 5px color-mix(in srgb, var(--bulb), transparent 77%);
+      animation: glow 1.8s ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes glow { from { opacity: .52; filter: brightness(.8); } to { opacity: 1; filter: brightness(1.35); } }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      width: min(1240px, calc(100% - 72px));
+      min-height: 100svh;
+      margin: 0 auto;
+      padding: 68px 0 28px;
+    }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 8px 0 20px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #fff5df;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 18px rgba(0,0,0,.8);
+    }
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid rgba(241,207,130,.72);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: 16px;
+      box-shadow: 0 0 22px rgba(241,207,130,.2);
+    }
+    .season-note {
+      color: rgba(255,245,223,.78);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-align: right;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px #000;
+    }
+    .hero {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      padding: clamp(54px, 10vh, 108px) 0 clamp(58px, 12vh, 125px);
+    }
+    .copy {
+      width: min(610px, 58%);
+      padding: 20px 0 28px;
+      text-shadow: 0 3px 24px rgba(0,0,0,.82);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "✦";
+      color: #f6d58f;
+      font-size: 14px;
+      text-shadow: 0 0 14px rgba(255,220,150,.9);
+    }
+    h1 {
+      max-width: 700px;
+      margin: 24px 0 22px;
+      color: #fff9eb;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(62px, 8.3vw, 112px);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .91;
+    }
+    h1 span {
+      display: inline-block;
+      color: var(--gold-light);
+      font-style: italic;
+      text-shadow: 0 0 30px rgba(241,207,130,.22), 0 3px 24px rgba(0,0,0,.8);
+    }
+    .intro {
+      max-width: 480px;
+      margin: 0;
+      color: #e4eee5;
+      font-size: clamp(14px, 1.2vw, 17px);
+      line-height: 1.9;
+      text-shadow: 0 2px 16px rgba(0,0,0,.95);
+    }
+    .wish-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      color: #f2d89e;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 19px;
+      font-style: italic;
+      text-shadow: 0 2px 15px #000;
+    }
+    .wish-line::before { content: ""; width: 34px; height: 1px; background: var(--gold); opacity: .8; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 0 4px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      color: rgba(238,244,233,.76);
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px #000;
+    }
+
+    /* High-density, always-running snowfall. The canvas is generated locally. */
+    #snowfall {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    @media (max-width: 850px) {
+      .page { width: min(700px, calc(100% - 42px)); }
+      .copy { width: min(570px, 75%); }
+      .wallpaper-art { right: -2%; opacity: .72; }
+      .wallpaper::after {
+        background:
+          linear-gradient(90deg, rgba(4,18,12,.98) 0%, rgba(4,18,12,.84) 38%, rgba(4,18,12,.45) 73%, rgba(4,18,12,.18) 100%),
+          linear-gradient(0deg, rgba(3,13,9,.55), transparent 55%, rgba(3,13,9,.18));
+      }
+    }
+    @media (max-width: 560px) {
+      .page { width: calc(100% - 34px); padding-top: 61px; padding-bottom: 20px; }
+      .masthead { align-items: flex-start; gap: 12px; padding-bottom: 17px; }
+      .brand { gap: 8px; font-size: 9px; letter-spacing: .14em; }
+      .brand-mark { width: 28px; height: 28px; }
+      .season-note { max-width: 120px; font-size: 8px; line-height: 1.65; }
+      .hero { min-height: 73svh; align-items: center; padding: 48px 0 56px; }
+      .copy { width: 100%; padding: 20px 7px; text-align: center; }
+      .eyebrow { justify-content: center; font-size: 9px; letter-spacing: .2em; }
+      h1 { margin: 20px auto 19px; font-size: clamp(59px, 17vw, 86px); }
+      .intro { max-width: 390px; margin: 0 auto; font-size: 14px; line-height: 1.8; }
+      .wish-line { justify-content: center; margin-top: 24px; font-size: 17px; }
+      .wallpaper-art {
+        right: 50%;
+        bottom: -1%;
+        height: 83%;
+        opacity: .42;
+        transform: translateX(50%);
+      }
+      .wallpaper::after {
+        background:
+          linear-gradient(180deg, rgba(4,18,12,.53) 0%, rgba(4,18,12,.70) 35%, rgba(4,18,12,.47) 75%, rgba(4,18,12,.55) 100%),
+          radial-gradient(ellipse at 50% 53%, rgba(4,18,12,.22), rgba(4,18,12,.6) 76%);
+      }
+      footer { flex-direction: column; align-items: center; text-align: center; font-size: 8px; line-height: 1.7; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+      .bulbs i { animation-duration: 4s; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true">
+    <svg class="scene-svg wallpaper-art" viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stop-color="#1c3932"/><stop offset=".48" stop-color="#102720"/><stop offset="1" stop-color="#07110f"/>
+            </linearGradient>
+            <radialGradient id="moonGlow"><stop stop-color="#f3e7c2" stop-opacity=".35"/><stop offset="1" stop-color="#f3e7c2" stop-opacity="0"/></radialGradient>
+            <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e4e6d9"/><stop offset="1" stop-color="#879c91"/></linearGradient>
+            <linearGradient id="bark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6c5942"/><stop offset=".45" stop-color="#392f25"/><stop offset="1" stop-color="#1d211b"/></linearGradient>
+            <linearGradient id="rope" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#715b3d"/><stop offset=".25" stop-color="#d7c092"/><stop offset=".52" stop-color="#f0dfb8"/><stop offset=".77" stop-color="#b29468"/><stop offset="1" stop-color="#655239"/></linearGradient>
+            <linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c94c48"/><stop offset=".45" stop-color="#9f2631"/><stop offset="1" stop-color="#591923"/></linearGradient>
+            <linearGradient id="coatLight" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#ef7160"/><stop offset="1" stop-color="#97242f"/></linearGradient>
+            <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf3"/><stop offset=".7" stop-color="#d8d6ca"/><stop offset="1" stop-color="#aaa99e"/></linearGradient>
+            <radialGradient id="skin" cx="35%" cy="26%"><stop stop-color="#f8d7b7"/><stop offset=".72" stop-color="#dba47e"/><stop offset="1" stop-color="#a96850"/></radialGradient>
+            <linearGradient id="boots" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#394138"/><stop offset="1" stop-color="#111914"/></linearGradient>
+            <filter id="softShadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+            <filter id="objectShadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <pattern id="ropeFibres" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V8 M4 0V8" stroke="#5d4c35" stroke-opacity=".28" stroke-width="1"/><path d="M2 0V8" stroke="#fff0cf" stroke-opacity=".34" stroke-width="1"/></pattern>
+          </defs>
+
+          <rect width="600" height="720" fill="url(#sky)"/>
+          <circle cx="450" cy="168" r="175" fill="url(#moonGlow)"/>
+          <circle cx="454" cy="164" r="48" fill="#e8e3cb" opacity=".8"/>
+          <circle cx="438" cy="151" r="7" fill="#b7b7a5" opacity=".26"/><circle cx="474" cy="181" r="11" fill="#b7b7a5" opacity=".18"/>
+
+          <!-- Distant winter forest -->
+          <g opacity=".7" fill="#091a15">
+            <path d="M0 390 45 260 65 323 95 226 133 390Z"/><path d="M85 410 140 244 166 321 200 215 250 410Z"/>
+            <path d="M390 390 429 247 452 310 488 207 540 390Z"/><path d="M492 398 535 276 553 326 581 245 620 400Z"/>
+          </g>
+          <g opacity=".28" fill="#315044">
+            <path d="M12 414 46 318 67 366 91 291 127 414Z"/><path d="M443 408 478 297 497 354 525 270 566 408Z"/>
+          </g>
+
+          <!-- Ground haze and snow -->
+          <ellipse cx="300" cy="681" rx="255" ry="46" fill="#020806" opacity=".5" filter="url(#softShadow)"/>
+          <path d="M0 642 Q106 613 199 647 T394 641 T600 635 V720 H0Z" fill="url(#snow)" opacity=".91"/>
+          <path d="M0 667 Q120 646 221 671 T420 659 T600 666" fill="none" stroke="#f7f4e7" stroke-opacity=".55" stroke-width="3"/>
+
+          <!-- Tree trunk and heavy snow-covered branch -->
+          <path d="M-24 0 Q38 65 107 57 Q172 46 232 69 Q277 85 329 67 Q404 39 473 57 Q526 70 624 23" fill="none" stroke="#0a100c" stroke-width="51" stroke-linecap="round"/>
+          <path d="M-24 0 Q38 65 107 57 Q172 46 232 69 Q277 85 329 67 Q404 39 473 57 Q526 70 624 23" fill="none" stroke="url(#bark)" stroke-width="38" stroke-linecap="round"/>
+          <path d="M-16 -7 Q55 48 112 43 Q176 33 233 55 Q285 73 334 54 Q411 27 477 43 Q540 57 618 10" fill="none" stroke="#e1e4d7" stroke-width="12" stroke-linecap="round"/>
+          <path d="M22 30 Q80 79 135 70 M409 49 Q468 27 522 46" fill="none" stroke="#fffdf0" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+          <path d="M52 56 70 95 M114 55 133 88 M467 44 485 80 M534 36 550 67" stroke="#e8e6d8" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+
+          <!-- Rope, noose and Santa swing together from the branch -->
+          <g class="hanging-scene" filter="url(#objectShadow)">
+            <!-- Rope descending behind Santa -->
+            <path d="M300 64 C300 147 301 263 300 384" fill="none" stroke="#120f0a" stroke-width="17" stroke-linecap="round" opacity=".65" transform="translate(3 5)"/>
+            <path d="M300 64 C300 147 301 263 300 384" fill="none" stroke="url(#rope)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M300 64 C300 147 301 263 300 384" fill="none" stroke="url(#ropeFibres)" stroke-width="10" stroke-linecap="round"/>
+
+            <!-- Back half of the loop circles the neck; front half is drawn later over the throat -->
+            <path d="M300 383 C260 383 235 397 237 423 C239 451 267 462 300 462 C334 462 361 450 363 423 C365 397 340 383 300 383Z" fill="none" stroke="#17130c" stroke-width="17" opacity=".7" transform="translate(3 5)"/>
+            <path d="M300 383 C260 383 235 397 237 423 C239 451 267 462 300 462 C334 462 361 450 363 423 C365 397 340 383 300 383Z" fill="none" stroke="url(#rope)" stroke-width="12"/>
+            <path d="M300 383 C260 383 235 397 237 423 C239 451 267 462 300 462 C334 462 361 450 363 423 C365 397 340 383 300 383Z" fill="none" stroke="url(#ropeFibres)" stroke-width="10"/>
+
+            <!-- Santa's dangling body -->
+            <g>
+              <!-- Arms -->
+              <path d="M235 459 C211 474 196 510 188 550 L181 582" fill="none" stroke="#641b24" stroke-width="42" stroke-linecap="round"/>
+              <path d="M235 456 C211 474 200 512 191 548" fill="none" stroke="url(#coatLight)" stroke-width="33" stroke-linecap="round"/>
+              <path d="M365 459 C390 475 405 511 414 550 L421 581" fill="none" stroke="#641b24" stroke-width="42" stroke-linecap="round"/>
+              <path d="M365 456 C389 474 401 512 411 548" fill="none" stroke="url(#coatLight)" stroke-width="33" stroke-linecap="round"/>
+              <path d="M174 569 Q190 557 204 574 L202 599 Q187 610 171 596Z M398 574 Q414 557 430 570 L433 596 Q415 612 400 599Z" fill="url(#fur)" stroke="#9b9b8c" stroke-width="3"/>
+              <path d="M180 599 Q191 607 202 596 L202 626 Q192 642 178 625Z M402 596 Q414 607 429 597 L430 625 Q415 642 402 626Z" fill="url(#skin)"/>
+
+              <!-- Coat body -->
+              <path d="M235 443 Q300 423 365 443 L390 602 Q301 632 210 602Z" fill="url(#coat)" stroke="#4c1720" stroke-width="6"/>
+              <path d="M235 453 Q266 438 284 446 L273 602 L220 591Z" fill="#d5544e" opacity=".48"/>
+              <path d="M365 453 Q335 438 316 446 L328 603 L381 591Z" fill="#4d111c" opacity=".32"/>
+              <path d="M300 451 L300 604" stroke="#eee9db" stroke-width="15"/>
+              <path d="M300 451 L300 604" stroke="#bcb9ae" stroke-width="2" opacity=".65"/>
+              <path d="M218 584 Q301 607 384 584 L390 608 Q301 634 210 608Z" fill="url(#fur)" stroke="#aaa99b" stroke-width="3"/>
+
+              <!-- Belt and buckle -->
+              <path d="M218 530 Q301 547 382 530 L386 554 Q301 572 214 554Z" fill="#252a20" stroke="#11170f" stroke-width="4"/>
+              <rect x="282" y="531" width="38" height="34" rx="4" fill="#d6b66d" stroke="#755a31" stroke-width="4"/>
+              <rect x="291" y="539" width="20" height="18" rx="2" fill="#29362c"/>
+              <path d="M235 536 Q250 540 263 539 M338 539 364 535" stroke="#987b4e" stroke-width="3" opacity=".7"/>
+
+              <!-- Trousers and boots -->
+              <path d="M254 610 Q269 615 289 613 L282 671 L262 690 L238 682 L244 649Z" fill="#252c27" stroke="#101712" stroke-width="5"/>
+              <path d="M312 613 Q333 613 349 608 L360 648 L365 681 L340 690 L319 671Z" fill="#202922" stroke="#101712" stroke-width="5"/>
+              <path d="M239 675 Q259 665 283 679 L289 699 Q261 713 229 700Z M337 679 Q360 665 377 679 L386 700 Q356 714 331 700Z" fill="url(#boots)" stroke="#0a100d" stroke-width="5"/>
+              <path d="M238 684 Q261 691 284 684 M339 684 Q360 691 380 683" stroke="#d7b76c" stroke-width="5"/>
+            </g>
+
+            <!-- Head, face and hat -->
+            <g>
+              <path d="M232 286 Q221 231 270 207 Q320 187 361 228 Q381 250 369 293 L344 314 L244 310Z" fill="#8f202a" stroke="#521821" stroke-width="6"/>
+              <path d="M239 281 Q247 225 292 211 Q329 204 354 244 Q317 225 285 252 Q261 272 239 281Z" fill="#d74643" opacity=".8"/>
+              <path d="M226 283 Q298 263 373 285 L376 312 Q302 330 225 309Z" fill="url(#fur)" stroke="#99988d" stroke-width="4"/>
+              <path d="M230 287 Q299 271 369 290" fill="none" stroke="#fffdf4" stroke-width="6" opacity=".65"/>
+              <circle cx="360" cy="224" r="23" fill="url(#fur)" stroke="#a8a699" stroke-width="4"/>
+
+              <ellipse cx="300" cy="333" rx="75" ry="78" fill="url(#skin)" stroke="#98664f" stroke-width="4"/>
+              <path d="M270 385 Q300 402 330 385 L338 450 Q300 466 262 450Z" fill="url(#skin)" stroke="#98664f" stroke-width="2" opacity=".96"/>
+              <ellipse cx="225" cy="339" rx="12" ry="19" fill="#c98968" stroke="#98664f" stroke-width="3"/>
+              <ellipse cx="375" cy="339" rx="12" ry="19" fill="#c98968" stroke="#98664f" stroke-width="3"/>
+              <path d="M255 327 Q270 319 284 326 M316 326 Q331 319 346 327" fill="none" stroke="#7c5444" stroke-width="5" stroke-linecap="round"/>
+              <!-- Closed eyes: lifeless expression without injury detail -->
+              <path d="M258 344 Q272 352 285 343 M315 343 Q329 352 343 344" fill="none" stroke="#533c34" stroke-width="4" stroke-linecap="round"/>
+              <path d="M260 339 255 335 M281 339 286 335 M317 339 312 335 M339 339 344 335" stroke="#533c34" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="300" cy="365" rx="12" ry="9" fill="#b9785c"/>
+              <path d="M287 382 Q300 387 313 382" fill="none" stroke="#865244" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Beard and moustache -->
+              <path d="M235 351 Q218 371 231 390 Q238 410 273 413 Q300 423 327 413 Q364 410 371 390 Q382 373 365 351 Q349 380 326 382 Q300 395 276 382 Q251 380 235 351Z" fill="url(#fur)" stroke="#aaa99d" stroke-width="5"/>
+              <path d="M244 383 Q257 401 280 397 Q300 408 320 397 Q345 402 359 383" fill="none" stroke="#c4c3b9" stroke-width="4" stroke-linecap="round"/>
+              <path d="M260 406 Q278 416 291 406 M309 406 Q327 416 342 405" fill="none" stroke="#c6c5bb" stroke-width="4" stroke-linecap="round"/>
+              <path d="M252 362 Q266 350 285 365 Q299 378 300 391 Q285 382 273 381 Q258 380 252 362Z M348 362 Q334 350 315 365 Q301 378 300 391 Q315 382 327 381 Q342 380 348 362Z" fill="#fffdf3" stroke="#cfcdc2" stroke-width="3"/>
+            </g>
+
+            <!-- Front of the rope visibly passes around the neck, below the beard and above the coat collar -->
+            <path d="M239 420 Q264 442 300 446 Q337 442 361 420" fill="none" stroke="#17130c" stroke-width="18" stroke-linecap="round" opacity=".8" transform="translate(2 5)"/>
+            <path d="M239 420 Q264 442 300 446 Q337 442 361 420" fill="none" stroke="url(#rope)" stroke-width="13" stroke-linecap="round"/>
+            <path d="M239 420 Q264 442 300 446 Q337 442 361 420" fill="none" stroke="url(#ropeFibres)" stroke-width="10" stroke-linecap="round"/>
+            <!-- Compact knot at the right side of the loop -->
+            <path d="M356 418 Q372 404 381 417 Q384 428 370 434 L359 427 Q367 419 372 415" fill="none" stroke="#241b10" stroke-width="12" stroke-linecap="round"/>
+            <path d="M356 418 Q372 404 381 417 Q384 428 370 434 L359 427 Q367 419 372 415" fill="none" stroke="url(#rope)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M361 431 Q374 448 386 451" fill="none" stroke="url(#rope)" stroke-width="8" stroke-linecap="round"/>
+          </g>
+
+          <!-- Snow caught on branch and foreground -->
+          <g fill="#f2f2e7" opacity=".9">
+            <circle cx="81" cy="113" r="2"/><circle cx="158" cy="178" r="2.5"/><circle cx="502" cy="271" r="2"/>
+            <circle cx="78" cy="480" r="2.5"/><circle cx="515" cy="444" r="2"/><circle cx="457" cy="582" r="3"/>
+            <circle cx="128" cy="622" r="2"/><circle cx="526" cy="635" r="2.5"/><circle cx="365" cy="109" r="2"/>
+          </g>
+          <g stroke="#f5f4e9" stroke-width="2" opacity=".62" stroke-linecap="round">
+            <path d="M95 208v12 M89 214h12 M95 208l-4 4 M95 220l4-4"/>
+            <path d="M493 365v13 M487 371h12 M493 365l-4 4 M493 378l4-4"/>
+            <path d="M160 525v11 M155 530h10 M160 525l-3 3 M160 536l3-3"/>
+          </g>
+        </svg>
+  </div>
+
+  <div class="top-lights" aria-hidden="true">
+    <div class="bulbs">
+      <i style="--bulb:#e34d4d;--delay:.1s"></i><i style="--bulb:#f1d17b;--delay:.7s"></i>
+      <i style="--bulb:#6fbd8b;--delay:1.2s"></i><i style="--bulb:#a8c8ed;--delay:.4s"></i>
+      <i style="--bulb:#e34d4d;--delay:1s"></i><i style="--bulb:#f1d17b;--delay:.2s"></i>
+      <i style="--bulb:#6fbd8b;--delay:1.4s"></i><i style="--bulb:#a8c8ed;--delay:.8s"></i>
+      <i style="--bulb:#e34d4d;--delay:.3s"></i><i style="--bulb:#f1d17b;--delay:1.1s"></i>
+      <i style="--bulb:#6fbd8b;--delay:.5s"></i><i style="--bulb:#a8c8ed;--delay:1.3s"></i>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="masthead">
+      <a class="brand" href="#home" aria-label="Christmas Magic home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>Christmas Magic</span>
+      </a>
+      <div class="season-note">Joy · Peace · Wonder</div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="copy">
+        <div class="eyebrow">Sending you a little festive magic</div>
+        <h1>Merry<br><span>Christmas!</span></h1>
+        <p class="intro">May your home be warm, your heart be light, and your days be filled with laughter, love, and unforgettable moments. Here's to cosy memories, bright lights, and all the little things that make this season special.</p>
+        <div class="wish-line">Have a joyful and wonderful Christmas!</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Made with love, sparkle & Christmas cheer.</span>
+      <span>Wishing you merry days & bright nights ✦</span>
+    </footer>
+  </main>
+
+  <canvas id="snowfall" aria-hidden="true"></canvas>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('snowfall');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let flakes = [];
+      let lastTime = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const makeFlake = (randomY = true) => ({
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+        radius: .55 + Math.pow(Math.random(), 1.65) * 2.75,
+        speed: 34 + Math.random() * 105,
+        drift: -20 + Math.random() * 40,
+        phase: Math.random() * Math.PI * 2,
+        wobble: 7 + Math.random() * 24,
+        opacity: .25 + Math.random() * .7,
+        blur: Math.random() > .83
+      });
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const density = width * height / 1850;
+        const count = Math.min(900, Math.max(420, Math.floor(density)));
+        flakes = Array.from({ length: count }, () => makeFlake(true));
+      }
+
+      function draw(timestamp) {
+        const delta = lastTime ? Math.min((timestamp - lastTime) / 1000, .04) : .016;
+        lastTime = timestamp;
+        ctx.clearRect(0, 0, width, height);
+
+        for (const flake of flakes) {
+          flake.phase += delta * .8;
+          flake.y += flake.speed * delta;
+          flake.x += (flake.drift + Math.sin(flake.phase) * flake.wobble) * delta;
+
+          if (flake.y > height + 12) {
+            flake.y = -10;
+            flake.x = Math.random() * width;
+          }
+          if (flake.x < -12) flake.x = width + 10;
+          if (flake.x > width + 12) flake.x = -10;
+
+          ctx.globalAlpha = flake.opacity;
+          ctx.fillStyle = '#fff';
+          if (flake.blur && flake.radius > 1.6) {
+            ctx.shadowColor = 'rgba(230,245,255,.9)';
+            ctx.shadowBlur = 7;
+          } else {
+            ctx.shadowBlur = 0;
+          }
+          ctx.beginPath();
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
